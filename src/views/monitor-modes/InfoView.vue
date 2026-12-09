@@ -13,7 +13,7 @@ const props = defineProps<{
   tenant: string
 }>()
 
-const { news, events } = useInfo(props.tenant)
+const { events } = useInfo(props.tenant)
 </script>
 
 <template>
