@@ -11,7 +11,6 @@ defineProps<{ item: NewsItem }>()
       <span class="title">{{ item.title }}</span>
       <span class="date">{{ new Date(item.timestamp).toLocaleDateString('de-DE') }}</span>
     </div>
-    <!--<p class="text">{{ item.description }}</p>-->
   </div>
 </template>
 
@@ -27,7 +26,12 @@ defineProps<{ item: NewsItem }>()
 }
 
 .header { display: flex; justify-content: space-between; gap: 1rem; }
-.title { font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 700; color: var(--text-bright); }
+
+.title {
+  font-size: clamp(1rem, 2vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
 .date { font-size: clamp(0.8rem, 1.4vw, 1.1rem); color: var(--text-subtle); white-space: nowrap; }
-.text { font-size: clamp(0.95rem, 1.8vw, 1.4rem); color: var(--text-secondary); line-height: 1.4; }
 </style>

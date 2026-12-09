@@ -29,7 +29,7 @@ defineProps<{ event: EventItem }>()
 }
 
 .date {
-    font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 2.5rem);
   font-family: 'Courier New', 'Consolas', monospace;
   font-weight: 700;
   color: var(--color-elapsed);
@@ -43,6 +43,15 @@ defineProps<{ event: EventItem }>()
   min-width: 0;
 }
 
-.title { font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; color: var(--text-bright); }
-.location { font-size: clamp(0.85rem, 1.5vw, 1.2rem); color: var(--text-secondary); }
+.title {
+  font-size: clamp(1rem, 2vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.location {
+  font-size: clamp(0.85rem, 1.6vw, 2rem);
+  color: var(--text-secondary);
+}
+
 </style>
