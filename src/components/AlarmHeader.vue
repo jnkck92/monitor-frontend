@@ -25,8 +25,8 @@ const { elapsed } = useElapsed(() =>
       <span>{{ alarm.label || 'Keine AAO hinterlegt' }}</span>
     </div>
     <div class="body">
-      <div class="keyword">{{ alarm.keyword }}</div>
-      <p v-if="alarm.description" class="message">{{ alarm.description }}</p>
+      <div class="keyword">{{ alarm.description }}</div>
+      <p v-if="alarm.description" class="message">{{ alarm.keyword }}</p>
       <div v-if="alarm.address && showAddress" class="address">{{ alarm.address }}</div>
       <p v-if="alarm.hint" class="hint-text">{{ alarm.hint }}</p>
     </div>

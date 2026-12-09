@@ -2,7 +2,6 @@
 import StandbyHeader from '@/components/StandbyHeader.vue'
 import UnitGrid from '@/components/UnitGrid.vue'
 import AppointmentCard from '@/components/AppointmentCard.vue'
-import NewsCard from '@/components/NewsCard.vue'
 import { useInfo } from '@/composables/useInfo'
 
 import type { Unit } from '@/types/api'
@@ -14,7 +13,7 @@ const props = defineProps<{
   tenant: string
 }>()
 
-const { news, events } = useInfo(props.tenant)
+const { events } = useInfo(props.tenant)
 </script>
 
 <template>
@@ -27,12 +26,6 @@ const { news, events } = useInfo(props.tenant)
           <h2 class="section-title">Termine</h2>
           <div class="list">
             <AppointmentCard v-for="e in events" :key="e.id" :event="e" />
-          </div>
-        </section>
-        <section class="column">
-          <h2 class="section-title">News</h2>
-          <div class="list">
-            <NewsCard v-for="n in news" :key="n.id" :item="n" />
           </div>
         </section>
       </div>
