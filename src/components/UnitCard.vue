@@ -12,7 +12,6 @@ withDefaults(defineProps<{
 <template>
   <div class="card" :class="{ inactive: showAlertState && !unit.alerted, own: unit.ownVehicle, compact }" :style="{ '--status-color': unit.radioStatus.color }">
     <div class="info">
-
       <Badge :color="'white'" :class="{ 'name-badge': !compact }">{{ unit.name }}</Badge>
     </div>
     <Badge v-if="!compact">{{ unit.callSign }}</Badge>
