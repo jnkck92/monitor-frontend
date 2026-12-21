@@ -20,7 +20,7 @@ export interface Alarm {
   lat?: number | null
   lon?: number | null
   weather?: Weather | null
-  responses?: AlarmResponses | null
+  responses?: AlarmStatusResponse[] | null
 }
 
 export interface RadioStatus {
@@ -44,10 +44,16 @@ export interface Weather {
   windKph: number
 }
 
-export interface AlarmResponses {
-  coming: number
-  notComing: number
-  unknown: number
+export interface AlarmStatusResponse {
+  statusId?: string
+  status?: string
+  persons?: AlarmPersonResponse[]
+}
+
+export interface AlarmPersonResponse {
+  userId?: string
+  name?: string
+  ts: number | null
 }
 
 export interface NewsItem {

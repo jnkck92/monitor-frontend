@@ -21,7 +21,7 @@ const { monitor, loading, connectionOk, connectedSince, disconnectedSince, units
         <InfoView :department-name="monitor.departmentName" :connection-ok="connectionOk" :units="units" :tenant="tenant"/>
       </template>
       <template #alarm="{ alarm }">
-        <AlarmMapView :alarm="alarm" :units="units" />
+        <AlarmMapView :alarm="alarm" />
       </template>
     </AlarmSwitcher>
   </MonitorShell>

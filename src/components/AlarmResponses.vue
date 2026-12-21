@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { AlarmResponses } from '@/types/api'
-
-defineProps<{ responses: AlarmResponses }>()
+defineProps<{ responses: { coming: number; notComing: number; unknown: number } }>()
 </script>
 
 <template>

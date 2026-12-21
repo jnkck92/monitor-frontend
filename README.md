@@ -12,6 +12,7 @@ A fullscreen, dark-themed monitor dashboard for fire departments. Displays perso
 
 - **Standby view** — shows all configured personnel and vehicles with their current radio status (Divera status codes with colour coding)
 - **Alarm view** — triggered automatically when an active alarm is present; displays alerted vehicles, keyword, address and matched AAO rule
+- **Personnel responses** — the alarm map view displays response statuses, personnel and relative response times supplied by the backend
 - **Live polling** — status endpoint is polled every 5 seconds; cached data stays visible during connectivity loss
 - **Fullscreen monitor layout** — designed to run on a wall-mounted display; fully responsive using `clamp()`-based fluid typography
 - **Docker-ready** — multi-stage build produces a minimal Nginx image for arm64 (Raspberry Pi) and amd64
