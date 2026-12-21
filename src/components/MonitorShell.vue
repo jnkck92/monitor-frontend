@@ -10,6 +10,8 @@ const props = defineProps<{
   connectionOk: boolean
   connectedSince: number | null
   disconnectedSince: number | null
+  announcementError?: string | null
+  announcementConfigured?: boolean
 }>()
 
 const connectionSince = computed(() => (props.connectionOk ? props.connectedSince : props.disconnectedSince))
@@ -25,7 +27,10 @@ const connectionSince = computed(() => (props.connectionOk ? props.connectedSinc
         <p class="hint">Erneuter Versuch läuft automatisch …</p>
       </StateScreen>
     </div>
-    <ConnectionStatusBar :connection-ok="connectionOk" :since="connectionSince" />
+    <div v-if="announcementError" class="announcement-error" role="alert">
+      Sprachausgabe: {{ announcementError }}
+    </div>
+    <ConnectionStatusBar :connection-ok="connectionOk" :since="connectionSince" :announcement-configured="announcementConfigured" />
   </div>
 </template>
 
@@ -45,5 +50,11 @@ const connectionSince = computed(() => (props.connectionOk ? props.connectedSinc
   font-size: 1rem;
   color: var(--text-secondary);
   margin-top: 0.5rem;
+}
+.announcement-error {
+  padding: 0.4rem clamp(0.8rem, 2vw, 2rem);
+  color: var(--color-error);
+  background: var(--bg-header);
+  font-size: var(--fs-sm);
 }
 </style>

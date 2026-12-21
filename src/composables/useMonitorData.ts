@@ -2,12 +2,17 @@ import { ref, computed, onUnmounted } from 'vue'
 import type { Monitor } from '@/types/api'
 import { useRoute } from 'vue-router'
 import { useConnectionTracking } from './useConnectionTracking'
+import { useAnnouncements } from './useAnnouncements'
 
 export function useMonitorData() {
   const route = useRoute()
   const tenant = route.params.slug as string
   const vehicleParam = route.query.vehicle
   const vehicle = Array.isArray(vehicleParam) ? vehicleParam[0] : vehicleParam
+  const { announcementError, announcementConfigured } = useAnnouncements(
+    () => route.params.slug as string,
+    () => route.query.announcementClient,
+  )
 
   const POLL_INTERVAL_MS = 5_000
   const STATUS_URL = `/api/v1/monitor/${tenant}/status`
@@ -54,5 +59,5 @@ export function useMonitorData() {
     if (intervalId !== null) clearInterval(intervalId)
   })
 
-  return { monitor, fetchError, loading, connectionOk, connectedSince, disconnectedSince, tenant, units }
+  return { monitor, fetchError, loading, connectionOk, connectedSince, disconnectedSince, tenant, units, announcementError, announcementConfigured }
 }

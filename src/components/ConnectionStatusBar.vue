@@ -4,6 +4,7 @@ import { computed } from 'vue'
 const props = defineProps<{
   connectionOk: boolean
   since: number | null
+  announcementConfigured?: boolean
 }>()
 
 const sinceFormatted = computed(() => {
@@ -22,6 +23,9 @@ const version = __APP_VERSION__
     <span class="dot" />
     <span class="label">{{ connectionOk ? 'Verbunden' : 'Keine Verbindung' }}</span>
     <span v-if="!connectionOk" class="since">seit {{ sinceFormatted }}</span>
+    <span v-if="announcementConfigured !== undefined" class="announcements">
+      {{ announcementConfigured ? 'Ansage-Kiosk ausgewählt' : 'Ansage-Kiosk nicht ausgewählt' }}
+    </span>
     <span class="version">v{{ version }}</span>
   </div>
 </template>
@@ -55,6 +59,11 @@ const version = __APP_VERSION__
 .label { text-transform: uppercase; }
 
 .since {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.announcements {
   color: var(--text-secondary);
   font-weight: 400;
 }

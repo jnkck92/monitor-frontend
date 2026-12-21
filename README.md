@@ -13,6 +13,7 @@ A fullscreen, dark-themed monitor dashboard for fire departments. Displays perso
 - **Standby view** — shows all configured personnel and vehicles with their current radio status (Divera status codes with colour coding)
 - **Alarm view** — triggered automatically when an active alarm is present; displays alerted vehicles, keyword, address and matched AAO rule
 - **Personnel responses** — the alarm map view displays response statuses, personnel and relative response times supplied by the backend
+- **Audio announcements** — an explicitly configured kiosk polls for backend-generated WAV announcements
 - **Live polling** — status endpoint is polled every 5 seconds; cached data stays visible during connectivity loss
 - **Fullscreen monitor layout** — designed to run on a wall-mounted display; fully responsive using `clamp()`-based fluid typography
 - **Docker-ready** — multi-stage build produces a minimal Nginx image for arm64 (Raspberry Pi) and amd64
@@ -112,6 +113,26 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
+## Audio announcements
+
+Set `ANNOUNCEMENTS_CLIENT_ID` in the backend and add the same identifier as the
+`announcementClient` query parameter on the selected kiosk. For the tenant
+`feuerwehr-test-1` and client `alarm-kiosk`, open
+`/d/feuerwehr-test-1/standby-large?announcementClient=alarm-kiosk`. The tenant
+comes from the URL; without the query parameter, the frontend does not poll.
+Use it on only one kiosk per tenant; the identifier is not an authentication
+credential. The bottom status bar indicates whether a kiosk is selected.
+
+The kiosk sends its tenant and client identifier to the backend once per second,
+in standby as well as during an alarm and audio playback. It plays received WAV
+files and reports whether playback succeeded. The browser must permit automatic
+audio playback; playback and communication errors are displayed on the monitor.
+If the frontend accesses the API across origins, the proxy must allow the
+`X-Tenant` and `X-Announcement-Client` request headers and expose the
+`X-Announcement-Id` response header.
+
+---
+
 ## Configuration
 
 | Setting | Location | Description |
@@ -185,6 +206,7 @@ When `activeAlarm` is non-null, the UI switches to the alarm view:
 npm run dev          # Start dev server with HMR
 npm run build        # Type-check + production build → dist/
 npm run preview      # Preview production build locally
+npm run test:announcements # Test audio playback and reporting
 npm run lint         # Run oxlint + eslint (auto-fix)
 npm run format       # Format source files with Prettier
 npm run type-check   # Run vue-tsc

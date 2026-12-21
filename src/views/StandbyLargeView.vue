@@ -5,7 +5,7 @@ import AlarmSwitcher from '@/components/AlarmSwitcher.vue'
 import AlarmMapView from '@/views/monitor-modes/AlarmMapView.vue'
 import InfoView from './monitor-modes/InfoView.vue'
 
-const { monitor, loading, connectionOk, connectedSince, disconnectedSince, units, tenant } = useMonitorData()
+const { monitor, loading, connectionOk, connectedSince, disconnectedSince, units, tenant, announcementError, announcementConfigured } = useMonitorData()
 </script>
 
 <template>
@@ -15,6 +15,8 @@ const { monitor, loading, connectionOk, connectedSince, disconnectedSince, units
     :connection-ok="connectionOk"
     :connected-since="connectedSince"
     :disconnected-since="disconnectedSince"
+    :announcement-error="announcementError"
+    :announcement-configured="announcementConfigured"
   >
     <AlarmSwitcher v-if="monitor" :alarm="monitor.alarm">
       <template #standby>
